@@ -65,17 +65,67 @@ These references are useful for setting scenario envelopes and asking better eng
 
 The existing planner is a heuristic layout and constraint-planning tool. This research reference does **not** certify a site, establish a grid interconnection, or replace electrical, mechanical, structural, fire-safety, water, environmental or regulatory engineering.
 
-## 5. Figures intentionally not promoted to baseline inputs
+## 5. Complete supplied 2026 data inventory — retained, not yet validated
 
-The following figures appeared in a supplied 2026 summary but were not independently confirmed to a sufficiently clear primary source and matching definition during this update:
+The following is the full set of additional figures supplied for this project. They are retained as a **user-supplied research snapshot**, not silently discarded. Unless a primary source and matching definition are recorded, use `evidence_type=user_supplied`, `validation_status=unverified`. These values must not drive site approval, facility sizing or map heatmaps as if they were confirmed measurements.
 
-- 866 projects across 64 countries, 270.4 GW planned, and US$2.25 trillion announced investment.
-- 80–120 kW as a representative AI rack-density range.
-- US$15–20 million per MW as a general new-AI-data-center cost range.
-- 2.8–5.5 MW and 4,000–6,000 sq ft for a 4,096-GPU super-pod.
-- A claim that the complete AI hardware estate itself draws 132 GW.
+### Project pipeline and aggregate footprint
 
-Do not silently mix or reuse these values. In particular, Gartner's 132 GW estimate refers to **all data centers worldwide**, not AI hardware alone. Add the other figures only after recording the source, publication date, geography, project status, unit definition and whether each number describes IT load, facility load, cost, capacity or energy.
+| Supplied claim | Supplied value | Current handling |
+|---|---:|---|
+| Tracked AI data centers | 101 sites | Cross-check against Epoch AI dataset; source-backed count is retained above |
+| Tracked AI-site IT power | 16.3 GW | Cross-check against Epoch AI dataset; source-backed estimate is retained above |
+| Tracked sites' facility power | ~21.2 GW | Dataset-derived facility-capacity estimate; do not equate with measured draw |
+| Global AI data-center pipeline | 866 projects / 64 countries | Retain as unverified aggregate; require project-level source records |
+| Planned pipeline capacity | 270.4 GW | Retain as unverified; define IT vs facility vs grid capacity |
+| Announced investment | US$2.25 trillion | Retain as unverified; define committed vs announced and AI-only vs all data centers |
+| Global AI hardware estate peak capacity | ~132 GW | Retain as supplied claim only; scope conflicts with Gartner's 132 GW all-data-center demand estimate and must be resolved |
+| Nuclear-reactor equivalence | ~130 reactors | Derived analogy; requires stated reactor output assumption and must not be treated as a physical count |
+
+### Individual facilities — supplied labels and values
+
+| Supplied facility label | Supplied owner / associated parties | Supplied IT power |
+|---|---|---:|
+| Colossus 2 | xAI | 1,246 MW |
+| New Carlisle | Anthropic / Amazon | 1,037 MW |
+| Stargate Abilene | OpenAI / Oracle | 824 MW |
+| Prometheus | Meta | 676 MW |
+| Fairwater Atlanta | Microsoft | 636 MW |
+
+These supplied role labels are preserved for reconciliation. Operator, owner, tenant, developer, site host and primary customer are not interchangeable. Compare them against the Epoch AI record and primary company announcements before publishing an ownership field. Do not create a facility pin until a source-backed location and coordinate precision are available.
+
+### Energy and growth claims
+
+| Supplied claim | Supplied value | Current handling |
+|---|---:|---|
+| Global data-center electricity in 2026 | 565 TWh (+26%) | Gartner's all-data-center forecast is retained in Section 2 |
+| AI-optimized server electricity in 2026 | 175 TWh (+84%) | Gartner's AI-server forecast is retained in Section 2 |
+| AI servers exceed conventional servers | By 2027 | Gartner forecast retained in Section 2 |
+| Five facilities exceed 1 GW total facility power | During 2026 | Unverified; clarify whether IT or total facility power and whether operational or planned |
+
+### Rack, module and construction economics
+
+| Supplied claim | Supplied value | Current handling |
+|---|---:|---|
+| AI rack density | 80–120 kW/rack | Unverified range; technology and cooling configuration required |
+| Traditional rack density | ~10 kW/rack | Unverified comparison baseline; define market and date |
+| New AI data-center construction cost | US$15–20 million/MW | Unverified; define geography, scope, land, grid, cooling and equipment inclusions |
+| Traditional data-center cost | ~US$10 million/MW | Unverified comparison baseline; same scope required |
+| 4,096-GPU super-pod power | 2.8–5.5 MW | Unverified; workload, GPU model, networking and cooling boundary required |
+| 4,096-GPU super-pod footprint | 4,000–6,000 sq ft | Unverified; define IT floor vs support space and layout |
+
+### Long-range capex claims
+
+| Supplied claim | Supplied value | Current handling |
+|---|---:|---|
+| Global AI buildout capex through 2050 | US$31.6 trillion | PwC central data-center capex scenario retained in Section 3; not AI-only |
+| ICT equipment share of capex | 70% rising to 93% by 2050 | Supplied interpretation; reconcile against exact PwC report definitions and years |
+
+### Mapping implications
+
+Aggregate totals such as 270.4 GW and US$2.25 trillion cannot be plotted as individual facility markers. To map the pipeline, the underlying 866 project records are needed with at least project name, country, city/region, coordinates or a declared location precision, status, capacity basis, source URL and announcement date. Until then, show aggregate pipeline values in a dashboard with an explicit **unverified / aggregate** label, not as a geographic heatmap.
+
+Do not turn the reactor-equivalence analogy into a map layer. It is explanatory context, not a geospatial asset dataset.
 
 ## 6. Data provenance checklist
 
