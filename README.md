@@ -1,47 +1,76 @@
-# Data-Center-Planner
-A flexible data center layout tool that evaluates deployment safety across any arbitrary environment, checking local thermal, structural, and resources capacity thresholds before approving cluster architecture. 
+# Data Center Planner
 
+A Python-based data-center layout planner for exploring rack placement under power, thermal, structural and resource constraints. It is intended as an engineering decision-support tool: it helps compare layouts and expose constraint violations, but it is **not** a substitute for detailed facility engineering or regulatory approval.
 
----
+## What it is for
 
-## AI-maintained project notes (secondary — 2026-11-13)
+- Explore rack and server placement within configured capacity limits.
+- Compare alternative layouts against planner constraints.
+- Reason about power and thermal envelopes as explicit planning inputs.
+- Use reproducible, source-attributed infrastructure assumptions in planning scenarios.
 
-This section supplements the maintainer-authored README above; it does not replace or certify the original claims.
+The optimizer and planner are heuristic software. A result marked feasible by the code is only feasible under the inputs and checks implemented in that version; it is not a safety certification or proof that a real site can support the deployment.
 
-- The source tree and executed tests are the implementation source of truth. Planned features and draft PRs are not shipped functionality.
-- Preserve original engineering inputs and data. Never silently replace real records with fabricated or synthetic examples; isolate and label fixtures.
-- Record units, source, collection date, assumptions and validation protocol for engineering datasets and simulations.
-- Verify setup, test results and technical claims against the exact current commit before public use.
-- See [MODEL_AUDIT_ROUTER.md](MODEL_AUDIT_ROUTER.md) for independent review and data-integrity rules.
+## Project areas
 
----
+| Area | Purpose |
+|---|---|
+| Rack planning | Model rack placement and configured capacity constraints |
+| Optimization | Explore candidate layouts using heuristic optimization |
+| Infrastructure research | Keep dated, sourced reference data for AI/data-center scale |
+| Validation and audit | Record assumptions, constraints, limitations and verification status |
 
-## Engineering Audit & Handover — 2026-11-17
+See the source tree and tests for the exact implemented behavior. Roadmap ideas and research references should not be interpreted as shipped functionality.
 
-**Reviewed commit:** `44b1402d5fd71312b199a27e9302fd5f3a2c27aa` (`main`). Static inspection covered `genetic_optimizer.py` and `planner.py`; tests were not executed.
+## 2026 AI infrastructure reference
 
-### Confirmed findings
-- `RackOptimizer._fitness()` hardcodes an 80 kW per-slot threshold, while `DataCenterRackPlanner` exposes a configurable `power_capacity_kw`. The optimizer can therefore disagree with the planner when configured capacity differs from 80 kW.
-- The optimizer uses the global random generator without an injected seed, so results are not reproducible by configuration.
-- The constructor does not validate `max_slots`, `population_size`, rack records, or power values. Empty/invalid configurations can fail during chromosome generation or mutation.
-- Area/rack scoring uses simple fixed thresholds; it is a heuristic planning aid, not an engineering certification or site-suitability assessment.
+The project now includes a sourced reference snapshot covering large AI data-center sites, global electricity forecasts and long-range capex scenarios.
 
-### Next actions
-1. Pass one validated power-capacity configuration into both optimizer and rack evaluator.
-2. Inject a seeded random generator and validate population size, slot count, and rack schema.
-3. Add tests for capacity boundaries, empty inputs, invalid data, reproducibility, and constraint satisfaction.
+**Selected figures (different scopes; do not add them together):**
 
-**Verification status:** static source inspection only; optimization quality, tests, and real facility data remain unverified.
+- **101 tracked AI data-center sites** and **16.3 GW of estimated IT power** in Epoch AI's dataset, updated 2026-12-02.
+- The same dataset estimates approximately **21.2 GW of total facility capacity** for those sites after cooling and other infrastructure overhead.
+- Gartner forecasts **565 TWh** of electricity use across all data centers in 2026; its estimate for AI-optimized servers is **175 TWh**.
+- PwC's central scenario projects **US$31.6 trillion** in cumulative global data-center capex through 2050.
 
----
+These numbers have different definitions and scopes: tracked AI-site capacity, all-data-center electricity, AI-server electricity and modeled global capex. The detailed notes explain the distinctions, sources and caveats.
 
-## Examples Used
-- Checking rack power capacity before placing servers
-- Evaluating thermal and structural constraints in a data hall
-- Comparing alternative rack layouts under resource limits
+**Read:** [AI Infrastructure Scale — 2026](docs/AI_INFRASTRUCTURE_2026.md). The complete supplied figure set is retained with explicit validation labels, including values not yet independently verified.
 
----
+## Global map integration
+
+The next planned direction is a geospatial infrastructure map: global facility and project footprints, cloud regions, grid and power context, fibre/connectivity, climate, hazards and candidate-site screening. The architecture proposal recommends GeoJSON as the portable data format and MapLibre GL JS as the first map renderer, with provider-neutral data and explicit source/coordinate precision. This is a design plan, not an implemented map feature.
+
+**Read:** [Geospatial Map Integration Plan](docs/MAP_INTEGRATION_PLAN.md)
+
+## Data integrity rules
+
+- Preserve original engineering inputs. Never silently replace real records with fabricated or synthetic examples.
+- Label synthetic scenarios and fixtures clearly.
+- Store units, source URL, publication/retrieval dates, geography, status and evidence type with imported data.
+- Distinguish IT power from total facility power, capacity from consumption, and announced projects from operational facilities.
+- Keep measured, estimated, modeled, forecast and user-supplied values distinguishable.
+- Verify technical claims and test results against the exact commit before relying on them.
+
+## Important limitations
+
+A planning result is only as reliable as its inputs and implemented constraints. Historical static review identified areas requiring careful verification, including optimizer/planner power-limit consistency, seeded reproducibility and validation of optimizer inputs. These findings were recorded in the November 2026 engineering handover and should be checked against the current source before assuming they remain unresolved or have been fixed.
+
+The planner does not independently establish:
+- Utility interconnection availability or delivery dates.
+- Site-specific PUE, cooling performance or water availability.
+- Structural, fire, electrical or mechanical code compliance.
+- Environmental permits, community consent or regulatory approval.
+- Real-world operational safety of a facility.
+
+Use qualified electrical, mechanical, structural, fire-safety and regulatory professionals for real deployments.
 
 ## Repository navigation
 
-[Alphabetical file index](FILE_INDEX.md)
+- [AI infrastructure 2026 reference](docs/AI_INFRASTRUCTURE_2026.md)
+- [Alphabetical file index](FILE_INDEX.md)
+- [Model audit router](MODEL_AUDIT_ROUTER.md)
+
+## Verification status
+
+Documentation and reference-data changes should not be confused with a fresh test run. Check the latest CI status and run the repository's documented test suite on the target commit before release or operational use.
