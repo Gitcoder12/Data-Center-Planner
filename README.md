@@ -35,7 +35,13 @@ The project now includes a sourced reference snapshot covering large AI data-cen
 
 These numbers have different definitions and scopes: tracked AI-site capacity, all-data-center electricity, AI-server electricity and modeled global capex. The detailed notes explain the distinctions, sources and caveats.
 
-**Read:** [AI Infrastructure Scale — 2026](docs/AI_INFRASTRUCTURE_2026.md)
+**Read:** [AI Infrastructure Scale — 2026](docs/AI_INFRASTRUCTURE_2026.md). The complete supplied figure set is retained with explicit validation labels, including values not yet independently verified.
+
+## Global map integration
+
+The next planned direction is a geospatial infrastructure map: global facility and project footprints, cloud regions, grid and power context, fibre/connectivity, climate, hazards and candidate-site screening. The architecture proposal recommends GeoJSON as the portable data format and MapLibre GL JS as the first map renderer, with provider-neutral data and explicit source/coordinate precision. This is a design plan, not an implemented map feature.
+
+**Read:** [Geospatial Map Integration Plan](docs/MAP_INTEGRATION_PLAN.md)
 
 ## Data integrity rules
 
