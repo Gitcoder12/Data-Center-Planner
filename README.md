@@ -1,4 +1,19 @@
 # Data-Center-Planner
+
+<!-- BOOK-NAV-START -->
+## Contents
+
+| Chapter | Type |
+|---|---|
+| 01 · [AI-maintained project notes (secondary — 2026-11-13)](#ai-maintained-project-notes-secondary-2026-11-13) | Chapter |
+| 02 · [Engineering Audit & Handover — 2026-11-17](#engineering-audit-handover-2026-11-17) | Chapter |
+| 03 · [Confirmed findings](#confirmed-findings) | Section |
+| 04 · [Next actions](#next-actions) | Section |
+| 05 · [Examples Used](#examples-used) | Chapter |
+<!-- BOOK-NAV-END -->
+
+---
+
 A flexible data center layout tool that evaluates deployment safety across any arbitrary environment, checking local thermal, structural, and resources capacity thresholds before approving cluster architecture. 
 
 
@@ -40,8 +55,3 @@ This section supplements the maintainer-authored README above; it does not repla
 - Evaluating thermal and structural constraints in a data hall
 - Comparing alternative rack layouts under resource limits
 
----
-
-## Repository navigation
-
-[Alphabetical file index](FILE_INDEX.md)
