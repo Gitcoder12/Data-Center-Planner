@@ -9,9 +9,9 @@ A heuristic data-center rack-layout planning prototype for exploring power, spac
 This section supplements the maintainer-autho## Engineering validation status — 2026-12-16
 
 - This is a planning heuristic, not an engineering certification or site-suitability assessment.
-- The inspected optimizer uses a hard-coded 80 kW slot threshold while the planner exposes configurable power capacity; those values can disagree.
-- The optimizer uses global randomness without an injected seed, so runs are not reproducible by configuration.
-- Input validation and boundary tests remain incomplete.
+- The rack optimizer now uses the configured `power_capacity_kw` and an injected seeded random generator; the current test suite covers reproducibility, capacity-sensitive fitness, slot assignment, and invalid inputs.
+- The area/rack scoring layer still uses simple thresholds and is not calibrated against real facility measurements.
+- Facility schema validation, thermal/structural boundary coverage, and real-site validation remain incomplete.
 - Do not use generated layouts as deployment approval without validated facility data, calibrated constraints, reproducible runs, and independent engineering review.
 
 ural constraints in a data hall
