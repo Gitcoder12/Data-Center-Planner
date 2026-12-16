@@ -43,6 +43,40 @@ class RackOptimizerTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             RackOptimizer([{"power_draw_kw": float("nan")}], 2)
 
+    def test_run_never_returns_overloaded_slot_assignments(self):
+        optimizer = RackOptimizer(
+            self.racks,
+            2,
+            power_capacity_kw=60.0,
+            seed=13,
+        )
+        plan = optimizer.run()
+        slot_totals = [0.0, 0.0]
+        for rack, slot in zip(self.racks, plan):
+            slot_totals[slot] += rack["power_draw_kw"]
+
+        self.assertTrue(all(total <= 60.0 + 1e-9 for total in slot_totals))
+
+    def test_run_rejects_total_power_above_aggregate_capacity(self):
+        racks = [
+            {"id": "A", "power_draw_kw": 50.0},
+            {"id": "B", "power_draw_kw": 50.0},
+            {"id": "C", "power_draw_kw": 50.0},
+        ]
+        optimizer = RackOptimizer(racks, 2, power_capacity_kw=70.0)
+        with self.assertRaisesRegex(ValueError, "exceeds total slot capacity"):
+            optimizer.run()
+
+    def test_run_rejects_bin_packing_infeasibility_even_when_total_fits(self):
+        racks = [
+            {"id": "A", "power_draw_kw": 50.0},
+            {"id": "B", "power_draw_kw": 50.0},
+            {"id": "C", "power_draw_kw": 50.0},
+        ]
+        optimizer = RackOptimizer(racks, 2, power_capacity_kw=80.0)
+        with self.assertRaisesRegex(ValueError, "No feasible rack-to-slot assignment"):
+            optimizer.run()
+
 
 if __name__ == "__main__":
     unittest.main()
