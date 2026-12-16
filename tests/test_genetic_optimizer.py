@@ -77,6 +77,22 @@ class RackOptimizerTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "No feasible rack-to-slot assignment"):
             optimizer.run()
 
+    def test_feasibility_search_budget_stops_pathological_search(self):
+        optimizer = RackOptimizer(
+            [{"id": "A", "power_draw_kw": 10.0}],
+            1,
+            power_capacity_kw=20.0,
+            feasibility_search_limit=1,
+        )
+        with self.assertRaisesRegex(RuntimeError, "node limit"):
+            optimizer.run()
+
+    def test_feasibility_search_budget_must_be_positive_integer(self):
+        for value in (0, -1, True, 1.5):
+            with self.subTest(value=value):
+                with self.assertRaisesRegex(ValueError, "feasibility_search_limit"):
+                    RackOptimizer(self.racks, 2, feasibility_search_limit=value)
+
 
 if __name__ == "__main__":
     unittest.main()
