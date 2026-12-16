@@ -21,6 +21,7 @@ class RackOptimizer:
         generations: int = 20,
         power_capacity_kw: float = 80.0,
         seed: int = 42,
+        feasibility_search_limit: int = 100_000,
     ) -> None:
         if not isinstance(racks, list) or not racks:
             raise ValueError("racks must be a non-empty list")
@@ -44,6 +45,13 @@ class RackOptimizer:
         if isinstance(seed, bool) or not isinstance(seed, int):
             raise ValueError("seed must be an integer")
 
+        if (
+            isinstance(feasibility_search_limit, bool)
+            or not isinstance(feasibility_search_limit, int)
+            or feasibility_search_limit < 1
+        ):
+            raise ValueError("feasibility_search_limit must be a positive integer")
+
         normalized = []
         for index, rack in enumerate(racks):
             if not isinstance(rack, dict):
@@ -63,6 +71,7 @@ class RackOptimizer:
         self.pop_size = population_size
         self.generations = generations
         self.power_capacity_kw = float(power_capacity_kw)
+        self.feasibility_search_limit = feasibility_search_limit
         self.rng = random.Random(seed)
 
     def _generate_chromosome(self) -> list[int]:
@@ -109,8 +118,18 @@ class RackOptimizer:
         slot_power = [0.0] * self.max_slots
         assignment = [-1] * len(self.racks)
         failed_states: set[tuple[int, tuple[float, ...]]] = set()
+        search_nodes = 0
 
         def place(position: int) -> bool:
+            nonlocal search_nodes
+            search_nodes += 1
+            if search_nodes > self.feasibility_search_limit:
+                raise RuntimeError(
+                    "Feasibility search reached its configured node limit "
+                    f"({self.feasibility_search_limit}); no conclusion about "
+                    "layout feasibility was reached."
+                )
+
             if position == len(ordered_racks):
                 return True
 
